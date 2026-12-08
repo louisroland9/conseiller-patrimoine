@@ -121,3 +121,17 @@ export function projectionDette(p: Patrimoine, l: Ligne): { mois: Mois; capital:
   }
   return points
 }
+
+/** Lignes encore suivies à un mois donné (non clôturées, ou avec une valeur non nulle). */
+export function lignesActives(p: Patrimoine, mois: Mois): Ligne[] {
+  return p.lignes.filter((l) => !l.cloture || valeurBrute(p, l.id, mois) !== 0)
+}
+
+/** Dernier mois où toutes les lignes non clôturées ont une valeur saisie. */
+export function dernierMoisComplet(p: Patrimoine): Mois | null {
+  const mois = moisDisponibles(p)
+  for (let i = mois.length - 1; i >= 0; i--) {
+    if (p.lignes.every((l) => l.cloture || p.valeurs[l.id]?.[mois[i]] != null)) return mois[i]
+  }
+  return mois.at(-1) ?? null
+}
