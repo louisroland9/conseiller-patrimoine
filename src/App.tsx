@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { usePatrimoine } from './api/store'
 import { Sidebar, type Vue } from './components/Sidebar'
-import { dernierMoisComplet, moisDisponibles, totaux } from './domain/calculs'
+import { SaisieMois } from './components/SaisieMois'
+import { dernierMoisComplet, moisDisponibles, moisSuivant, totaux } from './domain/calculs'
 import { fmtMois } from './domain/format'
 import { Synthese } from './views/Synthese'
 import { Lignes } from './views/Lignes'
@@ -16,6 +17,7 @@ export default function App() {
   const { data: p, exemple, erreur, statut, maj } = usePatrimoine()
   const [vue, setVue] = useState<Vue>(() => (location.hash.slice(1) as Vue) || 'synthese')
   const [mois, setMois] = useState<string | null>(null)
+  const [saisie, setSaisie] = useState(() => new URLSearchParams(location.search).has('saisie'))
 
   useEffect(() => { location.hash = vue }, [vue])
   useEffect(() => { if (p && !mois) setMois(dernierMoisComplet(p)) }, [p, mois])
@@ -25,12 +27,13 @@ export default function App() {
   if (!p || !mois) return <main><p className="muted">Chargement…</p></main>
 
   const complet = dernierMoisComplet(p)
+  const moisSaisie = complet ? moisSuivant(complet) : listeMois.at(-1) ?? new Date().toISOString().slice(0, 7)
   const props = { p, mois, maj }
   const titre = VUES.find(([id]) => id === vue)?.[1]
 
   return (
     <div className="app">
-      <Sidebar vue={vue} setVue={setVue} net={totaux(p, mois).net} statut={statut} onSaisie={() => setVue('historique')} />
+      <Sidebar vue={vue} setVue={setVue} net={totaux(p, mois).net} statut={statut} onSaisie={() => setSaisie(true)} />
       <main>
         {exemple && <div className="bandeau">Données d’exemple : lance l’import (voir README) ou commence à saisir, tes données seront enregistrées dans data/patrimoine.json.</div>}
         {erreur && <div className="bandeau">{erreur}</div>}
@@ -50,6 +53,21 @@ export default function App() {
         {vue === 'dette' && <Dette {...props} />}
         {vue === 'projets' && <Projets {...props} />}
       </main>
+      {saisie && (
+        <SaisieMois
+          p={p}
+          moisInitial={moisSaisie}
+          onFermer={() => setSaisie(false)}
+          onValider={(m, valeurs) => {
+            maj((d) => {
+              for (const [id, v] of Object.entries(valeurs)) d.valeurs[id] = { ...d.valeurs[id], [m]: v }
+              return d
+            })
+            setMois(m)
+            setSaisie(false)
+          }}
+        />
+      )}
     </div>
   )
 }
