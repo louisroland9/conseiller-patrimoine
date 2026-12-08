@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "classes": [
+    "Actions",
+    "Immobilier",
+    "Assurance Vie",
+    "Crowdfunding",
+    "Comptes courants",
+    "Terres",
+    "Livrets",
+    "PER"
+  ],
+  "lignes": [
+    {
+      "id": "compte-courant",
+      "nom": "Compte courant",
+      "classe": "Comptes courants",
+      "sens": "actif",
+      "disponible": true,
+      "detention": 1,
+      "triNetTheorique": 0,
+      "fiscalite": 0,
+      "fiscaliteCommentaire": "",
+      "cloture": false,
+      "etablissement": "Banque A"
+    },
+    {
+      "id": "livret-a",
+      "nom": "Livret A",
+      "classe": "Livrets",
+      "sens": "actif",
+      "disponible": true,
+      "detention": 1,
+      "triNetTheorique": 0.015,
+      "fiscalite": 0,
+      "fiscaliteCommentaire": "",
+      "cloture": false,
+      "etablissement": "Banque A"
+    },
+    {
+      "id": "av",
+      "nom": "Assurance vie",
+      "classe": "Assurance Vie",
+      "sens": "actif",
+      "disponible": true,
+      "detention": 1,
+      "triNetTheorique": 0.05,
+      "fiscalite": 0.247,
+      "fiscaliteCommentaire": "",
+      "cloture": false,
+      "etablissement": "Assureur B"
+    },
+    {
+      "id": "pea",
+      "nom": "PEA",
+      "classe": "Actions",
+      "sens": "actif",
+      "disponible": true,
+      "detention": 1,
+      "triNetTheorique": 0.06,
+      "fiscalite": 0.186,
+      "fiscaliteCommentaire": "",
+      "cloture": false,
+      "etablissement": "Courtier C"
+    },
+    {
+      "id": "crowd",
+      "nom": "Projet solaire",
+      "classe": "Crowdfunding",
+      "sens": "actif",
+      "disponible": false,
+      "detention": 1,
+      "triNetTheorique": 0.08,
+      "fiscalite": 0.314,
+      "fiscaliteCommentaire": "",
+      "cloture": false,
+      "etablissement": "Plateforme D"
+    },
+    {
+      "id": "rp",
+      "nom": "Résidence principale",
+      "classe": "Immobilier",
+      "sens": "actif",
+      "disponible": false,
+      "detention": 0.5,
+      "triNetTheorique": 0.01,
+      "fiscalite": 0.3,
+      "fiscaliteCommentaire": "",
+      "cloture": false,
+      "etablissement": ""
+    },
+    {
+      "id": "pret-rp",
+      "nom": "Prêt résidence principale",
+      "classe": "Immobilier",
+      "sens": "passif",
+      "disponible": false,
+      "detention": 0.5,
+      "triNetTheorique": null,
+      "fiscalite": null,
+      "fiscaliteCommentaire": "",
+      "cloture": false,
+      "etablissement": "Banque A"
+    }
+  ],
+  "valeurs": {
+    "compte-courant": {
+      "2026-07": 2500,
+      "2026-08": 1800,
+      "2026-09": 3100,
+      "2026-10": 2200,
+      "2026-11": 2650
+    },
+    "livret-a": {
+      "2026-07": 15000,
+      "2026-08": 15000,
+      "2026-09": 15200,
+      "2026-10": 15200,
+      "2026-11": 15400
+    },
+    "av": {
+      "2026-07": 8000,
+      "2026-08": 8150,
+      "2026-09": 8300,
+      "2026-10": 8220,
+      "2026-11": 8410
+    },
+    "pea": {
+      "2026-07": 4000,
+      "2026-08": 4300,
+      "2026-09": 4250,
+      "2026-10": 4600,
+      "2026-11": 4800
+    },
+    "crowd": {
+      "2026-07": 1000,
+      "2026-08": 1000,
+      "2026-09": 1006,
+      "2026-10": 1013,
+      "2026-11": 1020
+    },
+    "rp": {
+      "2026-07": 250000,
+      "2026-08": 250000,
+      "2026-09": 250000,
+      "2026-10": 250000,
+      "2026-11": 250000
+    },
+    "pret-rp": {
+      "2026-07": 180000,
+      "2026-08": 178900,
+      "2026-09": 177800,
+      "2026-10": 176700,
+      "2026-11": 175600
+    }
+  },
+  "projets": [
+    {
+      "id": "av-b",
+      "produit": "Assurance vie",
+      "etablissement": "Assureur B",
+      "disponibilite": "Plusieurs années",
+      "rendement": "5%",
+      "montantActuel": 8410,
+      "montantCible": 15000,
+      "datePlacement": "07/2026",
+      "commentaire": ""
+    }
+  ]
+}
